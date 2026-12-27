@@ -28,6 +28,7 @@
  p{opacity:.9;margin:18px 0 0;font-size:.95em;text-align:center}
  #inst{display:none;margin-top:16px;background:#f5b800;color:#0b2a7a;font-weight:700;border:0;
    padding:14px 26px;border-radius:30px;font-size:1.05em}
+ #share{margin-top:16px;background:#25d366;color:#fff;font-weight:700;border:0;padding:14px 26px;border-radius:30px;font-size:1.05em}
  #ios{display:none;max-width:420px;font-size:.9em;margin-top:14px;text-align:center}
 </style>
 </head>
@@ -39,6 +40,7 @@
 </div>
 <p>Toque em ▶ para ouvir</p>
 <button id="inst">📲 Instalar o app</button>
+<button id="share">💬 Compartilhar no WhatsApp</button>
 <div id="ios">No iPhone: toque em <b>Compartilhar</b> e depois em <b>Adicionar à Tela de Início</b>.</div>
 <script>
  if('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js');
@@ -46,6 +48,11 @@
  const b=document.getElementById('inst');
  addEventListener('beforeinstallprompt',e=>{e.preventDefault();dp=e;b.style.display='block'});
  b.onclick=async()=>{dp.prompt();await dp.userChoice;b.style.display='none'};
+ const msg='📻 Ouça a Ipueira FM 94.9 - É você quem faz! Instale o app: ';
+ const url='https://marcosaureliodeandrade.github.io/ipueirafm/';
+ document.getElementById('share').onclick=()=>{
+   location.href='https://wa.me/?text='+encodeURIComponent(msg+url);
+ };
  const standalone=matchMedia('(display-mode: standalone)').matches||navigator.standalone;
  if(/iphone|ipad/i.test(navigator.userAgent)&&!standalone) document.getElementById('ios').style.display='block';
 </script>
